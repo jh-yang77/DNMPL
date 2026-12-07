@@ -1,0 +1,23 @@
+{
+  "1": {
+    "source_sha256": "71acea05a2a870712e7523962cb16830424c5216413fa9ad550167d66cc95aec",
+    "portable_sha256": "d5821924b4bc42ef55006076a8e7313cb699cdb1cd1e4442ffb1864eceb22bbb",
+    "images": 16000,
+    "classes": 1000,
+    "format": "plain-dict train records; train/<synset>/<filename>"
+  },
+  "2": {
+    "source_sha256": "39a2244c7b795f2318c2ee09bc14d2e260b8dcfcba34afb79e34a60e61612d22",
+    "portable_sha256": "3b2c63404eb72116c73d3620956cf1765a313f39aeb6cd836530efb21670e32f",
+    "images": 16000,
+    "classes": 1000,
+    "format": "plain-dict train records; train/<synset>/<filename>"
+  },
+  "3": {
+    "source_sha256": "92d7c0a67b9b66ec3c70424a278380233d86975e21b8d7f08d04078fb253f786",
+    "portable_sha256": "c602330d3bec29c39505f02b27de52782c52113dd522cf5210cccdb813bd3592",
+    "images": 16000,
+    "classes": 1000,
+    "format": "plain-dict train records; train/<synset>/<filename>"
+  }
+}

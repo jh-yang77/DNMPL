@@ -1,0 +1,21 @@
+name: dnmpl
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pytorch=2.3.1
+  - torchvision=0.18.1
+  - pytorch-cuda=12.1
+  - pip
+  - pip:
+      - numpy==1.26.4
+      - Pillow==9.5.0
+      - PyYAML==6.0.2
+      - yacs==0.1.8
+      - tqdm==4.67.1
+      - scikit-learn==1.7.0
+      - ftfy==6.3.1
+      - regex==2024.11.6
+      - tensorboard==2.19.0
