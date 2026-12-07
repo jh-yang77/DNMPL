@@ -109,65 +109,40 @@ cp splits/imagenet_1k_16shot/shot_16-seed_*.pkl \
 Each split contains 16 images for every ImageNet-1K class and stores only
 portable paths relative to `<DATA_ROOT>/imagenet`.
 
+The original main-table setting uses 16-shot training splits and the 50,000
+labeled ImageNet validation images for CGNS construction and ID evaluation.
+
 ## 3. Train
 
-The released configuration uses CLIP ViT-B/16, two context tokens, prompt
-depth 10, 30 positive-stage epochs, and a gradient-reversed negative visual
-stage. Training selects the negative state when its measured feature deviation
-reaches 0.09.
-
-Run each seed separately:
-
 ```bash
-DATA_ROOT=<DATA_ROOT> OUTPUT_ROOT=<OUTPUT_ROOT> GPU=0 SEED=1 \
-  bash scripts/train_16shot.sh
-```
+export DATA_ROOT=/path/to/data
+export OUTPUT_ROOT=./outputs
+export GPU=0
 
-Repeat with `SEED=2` and `SEED=3`. The selected checkpoint is written to:
-
-```text
-<OUTPUT_ROOT>/imagenet_16shot_seed<SEED>/DNMPL/checkpoint_selected
+for SEED in 1 2 3; do
+  SEED=$SEED bash scripts/train_16shot.sh
+done
 ```
 
 ## 4. Evaluate
 
-The default CGNS construction uses the 50,000 labeled ImageNet validation
-images, following the original main-table setting; this semantic-construction
-data is additional to the 16-shot training set. The same validation split
-provides ID evaluation scores. Use `--cgns-manifest` with evaluate.py to reuse
-a saved concept selection.
-
-For each seed, the evaluator:
-
-1. accumulates soft ImageNet confusion and removes the diagonal;
-2. selects the three strongest alternatives per class;
-3. ranks concepts by frequency and accumulated confusion, retaining 128;
-4. encodes four negative templates per concept; and
-5. computes the four responses between positive/negative visual states and
-   ID/negative semantic prototypes.
-
-The numerator is the maximum positive-visual/ID response. The denominator is
-the sum of all four response masses, and the returned OOD score is the negative
-of their ratio. Scores closer to zero indicate stronger OOD evidence.
-
 ```bash
-DATA_ROOT=<DATA_ROOT> OOD_ROOT=<OOD_ROOT> \
-CHECKPOINT=<OUTPUT_ROOT>/imagenet_16shot_seed1/DNMPL/checkpoint_selected \
-OUTPUT_ROOT=<OUTPUT_ROOT> GPU=0 SEED=1 bash scripts/eval_16shot.sh
-```
+export DATA_ROOT=/path/to/data
+export OOD_ROOT=/path/to/ood_data
+export OUTPUT_ROOT=./outputs
+export GPU=0
 
-Repeat for all three seeds. Each run writes per-dataset metrics, benchmark
-averages, CGNS selections, and raw score arrays under
-`<OUTPUT_ROOT>/eval_seed<SEED>/`.
+for SEED in 1 2 3; do
+  SEED=$SEED \
+  CHECKPOINT="$OUTPUT_ROOT/imagenet_16shot_seed$SEED/DNMPL/checkpoint_selected" \
+    bash scripts/eval_16shot.sh
+done
 
-Aggregate the three runs:
-
-```bash
 python scripts/aggregate_3seeds.py \
-  <OUTPUT_ROOT>/eval_seed1 \
-  <OUTPUT_ROOT>/eval_seed2 \
-  <OUTPUT_ROOT>/eval_seed3 \
-  --output-dir <OUTPUT_ROOT>/aggregate_3seeds
+  "$OUTPUT_ROOT/eval_seed1" \
+  "$OUTPUT_ROOT/eval_seed2" \
+  "$OUTPUT_ROOT/eval_seed3" \
+  --output-dir "$OUTPUT_ROOT/aggregate_3seeds"
 ```
 
 ## Acknowledgments
