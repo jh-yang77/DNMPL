@@ -19,8 +19,10 @@ Dataset images and trained model weights are not included.
 
 Results reported in the paper with ImageNet-1K as ID and 16 labeled training
 images per class. Entries are FPR95↓ / AUROC↑ (%), averaged over three seeds.
-Baseline results are provided for comparison; their implementations are not
-included here.
+The baseline results were reproduced by us under our experimental setup,
+including the fixed few-shot splits (PKL files) and random seeds, rather than
+copied from the original papers. They may therefore differ from the originally
+reported results. Baseline implementations are not included in this repository.
 
 |Method|Standard|Near-OOD|Far-OOD|
 |---|---|---|---|
