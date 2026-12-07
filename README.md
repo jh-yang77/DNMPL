@@ -176,5 +176,3 @@ If you find DNMPL useful, please cite:
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
-Third-party components retain their original licenses; see
-[Third-Party Notices](THIRD_PARTY_NOTICES.md).
