@@ -170,6 +170,19 @@ python scripts/aggregate_3seeds.py \
   --output-dir <OUTPUT_ROOT>/aggregate_3seeds
 ```
 
+## Acknowledgments
+
+Our implementation builds upon CLIP, MaPLe, and Dassl.pytorch. We also thank
+the authors and maintainers of OpenOOD, NegLabel, and CSP for their open-source
+contributions to OOD detection.
+
+- [CLIP](https://github.com/openai/CLIP)
+- [MaPLe](https://github.com/muzairkhattak/multimodal-prompt-learning)
+- [Dassl.pytorch](https://github.com/KaiyangZhou/Dassl.pytorch)
+- [OpenOOD](https://github.com/Jingkang50/OpenOOD)
+- [NegLabel](https://github.com/tmlr-group/NegLabel)
+- [CSP](https://github.com/MengyuanChen21/NeurIPS2024-CSP)
+
 ## Citation
 
 If you find DNMPL useful, please cite:
