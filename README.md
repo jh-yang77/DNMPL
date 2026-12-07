@@ -5,8 +5,6 @@
 
 Jiahuang Yang, Chun Zhou, Yuhao Wang, Zhiguo Long, Zhengchun Zhou, Hua Meng
 
-[Paper](https://openreview.net/forum?id=AReGDgbR6D)
-
 DNMPL models negative evidence in both visual and semantic spaces. Starting
 from a MaPLe-adapted CLIP model, it learns a positive ID-aligned visual branch
 and a gradient-reversed negative visual branch. Confusion-guided negative
@@ -172,18 +170,21 @@ python scripts/aggregate_3seeds.py \
   --output-dir <OUTPUT_ROOT>/aggregate_3seeds
 ```
 
-## 5. Quick checks
+## Citation
 
-These tests use synthetic tensors and do not encode paper results:
+If you find DNMPL useful, please cite:
 
-```bash
-python tests/test_scoring.py
-python tests/test_cgns.py
-python -m compileall -q .
-bash -n scripts/train_16shot.sh scripts/eval_16shot.sh
+```bibtex
+@inproceedings{yang2027dnmpl,
+  title     = {{DNMPL}: Dual-Negative Multimodal Prompt Learning for Few-Shot Out-of-Distribution Detection},
+  author    = {Yang, Jiahuang and Zhou, Chun and Wang, Yuhao and Long, Zhiguo and Zhou, Zhengchun and Meng, Hua},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
 ```
 
-Numerical results can vary slightly across GPU, CUDA, AMP, and data-loader
-versions. The fixed data splits and all method hyperparameters are provided to
-make the experimental protocol reproducible. See `THIRD_PARTY_NOTICES.md` for
-upstream code and license information.
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+Third-party components retain their original licenses; see
+[Third-Party Notices](THIRD_PARTY_NOTICES.md).
