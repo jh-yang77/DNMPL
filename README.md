@@ -1,7 +1,7 @@
 # DNMPL
 ## Dual-Negative Multimodal Prompt Learning for Few-Shot Out-of-Distribution Detection
 
-**Accepted to AAAI 2027.**
+**Accepted to AAAI 2027.** · [arXiv:2612.10632](https://arxiv.org/abs/2612.10632)
 
 Jiahuang Yang, Chun Zhou, Yuhao Wang, Zhiguo Long, Zhengchun Zhou, Hua Meng
 
